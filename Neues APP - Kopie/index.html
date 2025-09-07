@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mein Gesundheits-Tag</title>
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="apple-touch-icon" href="https://image.jimcdn.com/app/cms/image/transf/dimension=192x192:format=png/path/sab2cfd9fa57cc29e/image/i6a0a8ddde1eb8d03/version/1755409009/image.png">
+  <link rel="manifest" href="manifest.json?v=3">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://image.jimcdn.com/app/cms/image/transf/dimension=192x192:format=png/path/sab2cfd9fa57cc29e/image/i6a0a8ddde1eb8d03/version/1755409009/image.png">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    .subscription-box { background:#fff;border:1px solid #AAD2D5;border-radius:10px;padding:12px;margin-top:10px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin:8px 0; }
+    .row .btn { margin:0; }
+    textarea.mono { width:100%; min-height:160px; font-family:ui-monospace,monospace; font-size:12px; padding:10px; border:1px solid #ddd; border-radius:6px; background:#fafafa; }
+    .muted { font-size:13px; opacity:.8; margin-top:6px; }
+    .ok { color:#286469; font-weight:700; }
+    .warn { color:#b45309; font-weight:700; }
+    .err { color:#b91c1c; font-weight:700; }
+    .label { font-weight:700; margin-top:4px; display:block; }
+  </style>
+</head>
+<body>
+  <header>
+    <img
+      src="https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=png/path/sab2cfd9fa57cc29e/image/i018bc68b55e6431d/version/1756569064/image.png"
+      alt="Header-Bild" class="header-image" />
+    <div class="branding">
+      <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=192x192:format=png/path/sab2cfd9fa57cc29e/image/i6a0a8ddde1eb8d03/version/1755409009/image.png"
+           alt="Logo" class="logo large-logo" />
+      <h1>Mein Gesundheits-Tag</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="info-section">
+      <h2>Herzlich willkommen!</h2>
+      <p>Schön, dass du da bist! Diese App begleitet dich durch deine Gesundheits-Tage.</p>
+      <p>Die App ist kostenlos, einfach zu bedienen und wird laufend erweitert – also: Installieren, entdecken und dabei sein!</p>
+    </section>
+
+    <section class="timer-section">
+      <h2>Nächste Online-Sprechstunde</h2>
+      <p>Jeden Mittwoch um 19:00 Uhr</p>
+      <div class="countdown-box">
+        <span id="cd-days-spr">0d</span>
+        <span id="cd-hours-spr">00h</span>
+        <span id="cd-mins-spr">00m</span>
+        <span id="cd-secs-spr">00s</span>
+      </div>
+      <p id="cd-live-msg-spr" style="display:none;">Die Sprechstunde startet!</p>
+      <a href="https://www.gesundheits-tag.com/offene-sprechstunde/" target="_blank" class="btn">Zur Sprechstunde</a>
+    </section>
+
+    <section class="timer-section">
+      <h2>Nächster Event: Gesundheits-Tage in Schöftland</h2>
+      <p>Samstag, 20. September 2025 – Start um 10:00 Uhr</p>
+      <div class="countdown-box">
+        <span id="cd-days">0d</span>
+        <span id="cd-hours">00h</span>
+        <span id="cd-mins">00m</span>
+        <span id="cd-secs">00s</span>
+      </div>
+      <p id="cd-live-msg" style="display:none;">Es geht los!</p>
+      <a href="https://www.gesundheits-tag.com/gesundheits-tag-2025/sch%C3%B6ftland-2025/" target="_blank" class="btn btn-outline">Mehr Infos zum Event</a>
+    </section>
+
+    <!-- Push-Bereich -->
+    <section class="install-section">
+      <h2>Push-Benachrichtigungen</h2>
+      <div class="subscription-box">
+        <div class="row">
+          <button id="btn-permission" class="btn">Berechtigung anfragen</button>
+          <button id="btn-subscribe" class="btn btn-outline">Abo erstellen & speichern</button>
+          <button id="btn-unsubscribe" class="btn btn-outline">Abo kündigen</button>
+          <button id="btn-copy" class="btn btn-outline">Abo JSON kopieren</button>
+          <button id="btn-server-test" class="btn">Test-Push vom Server</button>
+        </div>
+        <label class="label">Status</label>
+        <div id="sub-status" class="muted">Noch kein Abo erstellt.</div>
+        <label class="label">Aktuelles Abo (JSON)</label>
+        <textarea id="sub-json" class="mono" readonly></textarea>
+        <div id="vapid-hint" class="muted"><span class="warn">Hinweis:</span> Bitte VAPID Public Key im Code eintragen.</div>
+      </div>
+    </section>
+
+    <section class="install-section">
+      <h2>App installieren</h2>
+      <p>Du kannst diese App wie eine echte Handy-App installieren – tippe im Browser auf <strong>„Zum Startbildschirm hinzufügen“</strong>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Gesundheits-Tag.com | <a href="https://gesundheits-tag.com" target="_blank">Zur Website</a></p>
+  </footer>
+
+  <!-- Countdown -->
+  <script>
+    function getNextSprechstundeDate() {
+      const now = new Date();
+      const firstSession = new Date(2025, 9, 1, 19, 0, 0);
+      if (now < firstSession) return firstSession;
+      const result = new Date(now);
+      result.setHours(19, 0, 0, 0);
+      const day = now.getDay();
+      const daysUntilNextWed = (3 - day + 7) % 7;
+      result.setDate(now.getDate() + (daysUntilNextWed === 0 && now < result ? 0 : daysUntilNextWed));
+      return result;
+    }
+    function updateCountdown(suffix, target) {
+      const now = new Date();
+      const diff = Math.max(0, Math.floor((target - now)/1000));
+      const d = Math.floor(diff/86400);
+      const h = Math.floor((diff%86400)/3600);
+      const m = Math.floor((diff%3600)/60);
+      const s = diff%60;
+      document.getElementById(`cd-days${suffix}`).textContent  = d+'d';
+      document.getElementById(`cd-hours${suffix}`).textContent = String(h).padStart(2,'0')+'h';
+      document.getElementById(`cd-mins${suffix}`).textContent  = String(m).padStart(2,'0')+'m';
+      document.getElementById(`cd-secs${suffix}`).textContent  = String(s).padStart(2,'0')+'s';
+      const live = document.getElementById(`cd-live-msg${suffix}`);
+      if (live) live.style.display = diff===0 ? 'block' : 'none';
+    }
+    setInterval(()=>updateCountdown('-spr', getNextSprechstundeDate()),1000);
+    setInterval(()=>{
+      const eventDate = new Date(Date.UTC(2025,8,20,8,0,0));
+      updateCountdown('', eventDate);
+    },1000);
+  </script>
+
+  <!-- Service Worker Registrierung -->
+  <script>
+    (async () => {
+      if (!('serviceWorker' in navigator)) return;
+      window.addEventListener('load', async () => {
+        try {
+          const url = 'service-worker.js?v=' + Date.now();
+          const reg = await navigator.serviceWorker.register(url);
+          console.log('Service Worker registriert:', reg.scope);
+        } catch (e) {
+          console.error('SW-Registrierung fehlgeschlagen:', e);
+          const el = document.getElementById('sub-status');
+          if (el) el.textContent = 'Service Worker Fehler: ' + (e.message || e);
+        }
+      });
+    })();
+  </script>
+
+  <!-- Push-Abo Logik -->
+  <script>
+    // ✅ Dein Public Key ist hier schon eingetragen
+    const VAPID_PUBLIC_KEY = 'BKFqwMWYTGzBRo3q_kAaoK_A_5cquN-OuwkylYri82ecc1Xa0oVMQzCYppBKW7hwusggeL25YCpkD5N75E1yvlY';
+
+    function urlBase64ToUint8Array(s){
+      const p='='.repeat((4-(s.length%4))%4);
+      const b=(s+p).replace(/-/g,'+').replace(/_/g,'/');
+      const raw=atob(b);
+      return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+    }
+    async function getReg(){return await navigator.serviceWorker.getRegistration();}
+    async function ensurePermission(){
+      if (!('Notification' in window)) throw new Error('Notifications nicht unterstützt.');
+      if (Notification.permission==='granted') return true;
+      if (Notification.permission==='denied') throw new Error('Benachrichtigungen blockiert.');
+      const p=await Notification.requestPermission(); return p==='granted';
+    }
+    async function readSub(){const reg=await getReg(); return await reg?.pushManager.getSubscription();}
+    function showStatus(msg,cls=''){const el=document.getElementById('sub-status');el.className='muted '+cls;el.textContent=msg;}
+    function showJSON(o){document.getElementById('sub-json').value=o?JSON.stringify(o,null,2):'';}
+    function setVapidHint(v){document.getElementById('vapid-hint').style.display=v?'block':'none';}
+    async function sendToServer(endpoint,data){
+      const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(!r.ok) throw new Error('Serverfehler'); return r.json();
+    }
+
+    async function subscribeAndSave(){
+      const reg=await getReg();
+      if(!reg){ showStatus('Service Worker nicht registriert','err'); return; }
+
+      if(!VAPID_PUBLIC_KEY){ setVapidHint(true); showStatus('Bitte VAPID Public Key setzen.','warn'); return; }
+      setVapidHint(false);
+
+      const ok=await ensurePermission().catch(e=>{showStatus(e.message,'err');return false;});
+      if(!ok) return;
+
+      let sub=await reg.pushManager.getSubscription();
+      if(!sub){
+        sub=await reg.pushManager.subscribe({
+          userVisibleOnly:true,
+          applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        });
+      }
+      showJSON(sub);
+      showStatus('Abo erstellt, sende an Server ...');
+      try{
+        const resp=await sendToServer('/.netlify/functions/push-subscribe',sub);
+        showStatus(`Abo gespeichert ✅ (Gesamt: ${resp.count||'?'})`,'ok');
+      }catch(e){
+        console.error(e); showStatus('Abo erstellt, aber Speichern am Server fehlgeschlagen.','warn');
+      }
+    }
+
+    async function unsubscribe(){
+      const sub=await readSub();
+      if(!sub){ showStatus('Kein aktives Abo.','warn'); showJSON(null); return; }
+      try{ await sendToServer('/.netlify/functions/push-unsubscribe',{endpoint:sub.endpoint}); }catch{}
+      await sub.unsubscribe(); showStatus('Abo gekündigt.','ok'); showJSON(null);
+    }
+    async function copyJSON(){
+      const ta=document.getElementById('sub-json');
+      if(!ta.value){ showStatus('Kein Abo zum Kopieren.','warn'); return; }
+      await navigator.clipboard.writeText(ta.value); showStatus('Abo JSON kopiert.','ok');
+    }
+    async function serverTest(){
+      showStatus('Sende Test-Push ...');
+      try{
+        const r=await sendToServer('/.netlify/functions/push-send',{
+          title:'Server-Test',
+          body:'Hallo! Das ist eine Push-Nachricht vom Server 🎉',
+          url:'https://www.gesundheits-tag.com/offene-sprechstunde/'
+        });
+        showStatus(`Server-Test gesendet ✅ (an: ${r.sent})`,'ok');
+      }catch(e){
+        console.error(e); showStatus('Server-Test fehlgeschlagen. Siehe Konsole.','err');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('btn-permission').onclick = async () => {
+        const ok=await ensurePermission().catch(e=>{showStatus(e.message,'err');return false;});
+        showStatus(ok?'Berechtigung erteilt ✅':'Berechtigung nicht erteilt.', ok?'ok':'warn');
+      };
+      document.getElementById('btn-subscribe').onclick = subscribeAndSave;
+      document.getElementById('btn-unsubscribe').onclick = unsubscribe;
+      document.getElementById('btn-copy').onclick = copyJSON;
+      document.getElementById('btn-server-test').onclick = serverTest;
+
+      const ex=await readSub();
+      showJSON(ex||null);
+      showStatus(ex?'Abo bereits vorhanden ✅':'Noch kein Abo erstellt.');
+      setVapidHint(!VAPID_PUBLIC_KEY);
+    });
+  </script>
+</body>
+</html>

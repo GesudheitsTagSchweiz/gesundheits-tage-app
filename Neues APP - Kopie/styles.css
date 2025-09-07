@@ -1,0 +1,110 @@
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #f8f8f8;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: white;
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #AAD2D5;
+}
+
+.header-image {
+  width: 100%;
+  display: block;
+  max-height: 250px;
+  object-fit: cover;
+}
+
+.branding { padding-top: 10px; }
+
+.logo {
+  max-width: 100px;
+  margin: 10px auto 5px;
+  display: block;
+}
+.large-logo { max-width: 140px; }
+
+.branding h1 {
+  color: #40878B;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+main { padding: 20px; }
+
+h2 { color: #286469; }
+
+section {
+  background: white;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.info-section,
+.info-links-section,
+.connect-section,
+.install-section { text-align: center; }
+
+.link-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.btn {
+  background-color: #F49A51;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+  margin: 10px 10px 0 0;
+  transition: all 0.3s ease;
+}
+.btn:hover { background-color: #e68c34; transform: scale(1.05); }
+
+.btn-outline {
+  background-color: white;
+  color: #40878B;
+  border: 2px solid #40878B;
+}
+
+footer {
+  text-align: center;
+  font-size: 14px;
+  padding: 15px;
+  background: #C8BEAA;
+  color: #222;
+}
+
+.timer-section { text-align: center; }
+
+.countdown-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.countdown-box span {
+  background: #fff;
+  border: 1px solid #AAD2D5;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 60px;
+  font-weight: 700;
+  color: #333;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Mein Gesundheits-Tag",
+  "short_name": "GesundheitsTag",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=png/path/sab2cfd9fa57cc29e/image/i88c64ec7358f956a/version/1757227202/image.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=png/path/sab2cfd9fa57cc29e/image/i88c64ec7358f956a/version/1757227202/image.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
